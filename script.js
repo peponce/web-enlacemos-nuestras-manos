@@ -207,7 +207,7 @@ const projectDetails = {
     images: ['/Imagen8.webp'],
     description: 'Dispensación periódica de ropa, calzado para adultos e infantil, abrigos y accesorios en perfecto estado, seleccionados y clasificados por nuestro equipo de voluntarios.',
     collaboration: 'Gestionado gracias a donaciones vecinales, fundaciones aliadas y particulares.',
-    hours: 'Atención presencial con cita previa y días asignados.'
+    hours: 'Atención presencial en días asignados.'
   },
   acogida: {
     title: 'Asesoramiento y 1ª Acogida',
@@ -215,7 +215,7 @@ const projectDetails = {
     images: ['/Imagen9.webp'],
     description: 'Espacio de escucha empática, orientación en trámites de empadronamiento, tarjeta sanitaria, ayudas sociales y derivación oficial a organismos públicos competentes.',
     collaboration: 'En coordinación permanente con Servicios Sociales del Ayuntamiento de Barcelona y el Pla Comunitari de la Sagrada Família.',
-    hours: 'Miércoles (09:00 - 12:30) y 2º Viernes de mes (16:00 - 19:00).'
+    hours: 'Miércoles (09:00 - 12:30).'
   },
   podologia: {
     title: 'Podología Solidaria',
@@ -321,7 +321,7 @@ const projectDetailsCa = {
     images: ['/Imagen8.webp'],
     description: "Dispensació periòdica de roba neta, calçat per a adults i infantil, peces d'abric i complements en bon estat, seleccionats i classificats pel nostre equip de voluntaris.",
     collaboration: "Gestionat gràcies a donacions veïnals, fundacions aliades i particulars.",
-    hours: "Atenció presencial amb cita prèvia i dies assignats."
+    hours: "Atenció presencial en dies assignats."
   },
   acogida: {
     title: "Assessorament i 1a Acollida",
@@ -329,7 +329,7 @@ const projectDetailsCa = {
     images: ['/Imagen9.webp'],
     description: "Espai d'escolta empàtica, orientació en tràmits d'empadronament, targeta sanitària, ajuts socials i derivació oficial als Serveis Socials de Barcelona i al Pla Comunitari de Sagrada Família.",
     collaboration: "En coordinació permanent amb Serveis Socials de l'Ajuntament de Barcelona i el Pla Comunitari de la Sagrada Família.",
-    hours: "Dimecres (09:00 - 12:30) i 2n Divendres de mes (16:00 - 19:00)."
+    hours: "Dimecres (09:00 - 12:30)."
   },
   podologia: {
     title: "Podologia Solidària",
