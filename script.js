@@ -4,6 +4,7 @@
 
 document.addEventListener('DOMContentLoaded', () => {
   initNavigation();
+  initHeroCarousel();
   initAnimatedCounters();
   initRedComunitariaDropdown();
   initProjectTabs();
@@ -1211,5 +1212,145 @@ function initCookieBanner() {
     banner.style.display = 'block';
   }, 600);
 }
+
+/* ==========================================================================
+   11. CARRUSEL FOTOGRÁFICO CONTINUO DE FONDO EN EL HERO (VELOCIDAD MODERADA)
+   ========================================================================== */
+function initHeroCarousel() {
+  const heroSection = document.getElementById('inicio');
+  const track = document.getElementById('heroCarouselTrack');
+  const firstGroup = track ? track.querySelector('.hero-carousel-group') : null;
+  const originalSlides = firstGroup ? Array.from(firstGroup.querySelectorAll('.hero-slide')) : [];
+  const captionEl = document.getElementById('heroCarouselCaption');
+  const prevBtn = document.getElementById('heroPrevBtn');
+  const nextBtn = document.getElementById('heroNextBtn');
+  const toggleBtn = document.getElementById('heroToggleBtn');
+
+  if (!heroSection || !track || !firstGroup || originalSlides.length < 2) return;
+
+  const isCa = (document.documentElement.lang || '').toLowerCase().startsWith('ca');
+
+  // Duplicar grupo para bucle infinito sin saltos
+  const clonedGroup = firstGroup.cloneNode(true);
+  clonedGroup.setAttribute('aria-hidden', 'true');
+  track.appendChild(clonedGroup);
+
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const SPEED_PX_PER_SEC = 38; // Velocidad moderada y serena
+  let isPaused = prefersReducedMotion;
+  let offset = 0;
+  let pendingShift = 0;
+  let activeIndex = 0;
+  let loopWidth = firstGroup.offsetWidth || 1;
+  let slideStepWidth = loopWidth / originalSlides.length;
+  let lastTime = null;
+  let rafId = null;
+
+  const measureMetrics = () => {
+    const measured = firstGroup.offsetWidth;
+    if (measured > 0) {
+      loopWidth = measured;
+      slideStepWidth = loopWidth / originalSlides.length;
+      offset = ((offset % loopWidth) + loopWidth) % loopWidth;
+    }
+  };
+
+  const updateToggleButton = () => {
+    if (!toggleBtn) return;
+    const pauseIcon = toggleBtn.querySelector('.icon-pause');
+    const playIcon = toggleBtn.querySelector('.icon-play');
+    toggleBtn.setAttribute('aria-pressed', String(isPaused));
+    toggleBtn.setAttribute(
+      'aria-label',
+      isPaused
+        ? (isCa ? 'Reprendre carrusel' : 'Reanudar carrusel')
+        : (isCa ? 'Pausar carrusel' : 'Pausar carrusel')
+    );
+    if (pauseIcon && playIcon) {
+      pauseIcon.style.display = isPaused ? 'none' : 'block';
+      playIcon.style.display = isPaused ? 'block' : 'none';
+    }
+  };
+
+  const syncCaptionFromOffset = () => {
+    if (!slideStepWidth || !captionEl) return;
+    const focalPoint = (offset + heroSection.clientWidth * 0.45) % loopWidth;
+    const idx = Math.floor(focalPoint / slideStepWidth) % originalSlides.length;
+    if (idx !== activeIndex) {
+      activeIndex = idx;
+      const nextCaption = originalSlides[activeIndex].getAttribute('data-caption');
+      if (nextCaption) captionEl.textContent = nextCaption;
+    }
+  };
+
+  const tick = (now) => {
+    if (lastTime === null) lastTime = now;
+    const dt = Math.min((now - lastTime) / 1000, 0.05);
+    lastTime = now;
+
+    if (!isPaused) {
+      offset += SPEED_PX_PER_SEC * dt;
+    }
+
+    if (Math.abs(pendingShift) > 0.4) {
+      const step = pendingShift * Math.min(1, dt * 7.5);
+      offset += step;
+      pendingShift -= step;
+    } else if (pendingShift !== 0) {
+      offset += pendingShift;
+      pendingShift = 0;
+    }
+
+    if (loopWidth > 0) {
+      offset = ((offset % loopWidth) + loopWidth) % loopWidth;
+    }
+
+    track.style.transform = `translate3d(${-offset}px, 0, 0)`;
+    syncCaptionFromOffset();
+
+    rafId = requestAnimationFrame(tick);
+  };
+
+  if (prevBtn) {
+    prevBtn.addEventListener('click', () => {
+      measureMetrics();
+      pendingShift -= slideStepWidth;
+    });
+  }
+
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => {
+      measureMetrics();
+      pendingShift += slideStepWidth;
+    });
+  }
+
+  if (toggleBtn) {
+    toggleBtn.addEventListener('click', () => {
+      isPaused = !isPaused;
+      updateToggleButton();
+    });
+  }
+
+  window.addEventListener('resize', measureMetrics, { passive: true });
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+      lastTime = null;
+    } else if (rafId === null) {
+      lastTime = null;
+      rafId = requestAnimationFrame(tick);
+    }
+  });
+
+  measureMetrics();
+  updateToggleButton();
+  rafId = requestAnimationFrame(tick);
+}
+
 
 

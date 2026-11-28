@@ -38,7 +38,7 @@
 
   <!-- Favicon y Estilos Propios -->
   <link rel="icon" type="image/png" href="logo.png">
-  <link rel="stylesheet" href="/styles.min.css?v=1.12">
+  <link rel="stylesheet" href="/styles.min.css?v=1.13">
 
   <!-- Google Fonts Inter & Playfair Display -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -275,6 +275,37 @@
 
     <!-- SECCIÓN 1: HERO PRINCIPAL -->
     <section id="inicio" class="hero" aria-label="Bienvenida e Identidad">
+      <!-- Carrusel Fotográfico Continuo de Fondo -->
+      <div class="hero-bg-carousel" aria-hidden="true">
+        <div class="hero-carousel-track" id="heroCarouselTrack">
+          <div class="hero-carousel-group">
+            <figure class="hero-slide" data-caption="Encuentro comunitario de familias y voluntarios">
+              <img src="/Imagen32.webp" alt="" width="800" height="533" loading="eager" decoding="async">
+            </figure>
+            <figure class="hero-slide" data-caption="Reparto semanal del Banco de Alimentos">
+              <img src="/Imagen1.webp" alt="" width="800" height="750" loading="eager" decoding="async">
+            </figure>
+            <figure class="hero-slide" data-caption="Atención cercana y primera acogida en sede">
+              <img src="/Imagen2.webp" alt="" width="800" height="450" loading="eager" decoding="async">
+            </figure>
+            <figure class="hero-slide" data-caption="Voluntarios preparando lotes de alimentos">
+              <img src="/Imagen5.webp" alt="" width="800" height="720" loading="lazy" decoding="async">
+            </figure>
+            <figure class="hero-slide" data-caption="Campaña solidaria de cajas de regalo">
+              <img src="/Imagen57.webp" alt="" width="800" height="580" loading="lazy" decoding="async">
+            </figure>
+            <figure class="hero-slide" data-caption="Entrega solidaria de libros y juguetes">
+              <img src="/Imagen31.webp" alt="" width="800" height="480" loading="lazy" decoding="async">
+            </figure>
+            <figure class="hero-slide" data-caption="Talleres de costura y formación comunitaria">
+              <img src="/Imagen21.webp" alt="" width="800" height="800" loading="lazy" decoding="async">
+            </figure>
+            <figure class="hero-slide" data-caption="Encuentro y entrega solidaria en red">
+              <img src="/Imagen58.webp" alt="" width="800" height="550" loading="lazy" decoding="async">
+            </figure>
+          </div>
+        </div>
+      </div>
       <div class="hero-overlay" aria-hidden="true"></div>
       <div class="container hero-grid">
         <div class="hero-content">
@@ -375,6 +406,26 @@
               <span>635 09 53 01</span>
             </a>
           </div>
+        </div>
+      </div>
+
+      <!-- Controles Discretos del Carrusel de Fondo -->
+      <div class="container hero-carousel-bar" aria-label="Controles del carrusel fotográfico">
+        <div class="hero-carousel-caption-pill">
+          <span class="hero-carousel-dot-live" aria-hidden="true"></span>
+          <span id="heroCarouselCaption">Encuentro comunitario de familias y voluntarios</span>
+        </div>
+        <div class="hero-carousel-controls">
+          <button type="button" id="heroPrevBtn" class="hero-carousel-btn" aria-label="Foto anterior">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          </button>
+          <button type="button" id="heroToggleBtn" class="hero-carousel-btn" aria-pressed="false" aria-label="Pausar carrusel">
+            <svg class="icon-pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect></svg>
+            <svg class="icon-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display:none;"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+          </button>
+          <button type="button" id="heroNextBtn" class="hero-carousel-btn" aria-label="Siguiente foto">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
         </div>
       </div>
     </section>
@@ -1514,7 +1565,7 @@
     </svg>
   </button>
 
-  <script src="script.min.js?v=1.12"></script>
+  <script src="script.min.js?v=1.13"></script>
 
   <!-- ==========================================================================
        MODAL LEGAL ACCESIBLE: AVISO LEGAL Y POLÍTICA DE PRIVACIDAD (RGPD)
