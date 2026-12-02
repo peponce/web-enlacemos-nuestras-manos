@@ -10,6 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initProjectTabs();
   initModals();
   initContactForm();
+  initContactEnhancements();
   initBackToTop();
   initSmoothScroll();
   initInteractionTracking();
@@ -704,6 +705,157 @@ function initContactForm() {
       submitBtn.innerHTML = originalText;
     }
   });
+}
+
+function initContactEnhancements() {
+  const isCa = (document.documentElement.lang || '').toLowerCase().startsWith('ca');
+
+  // 1. Estado de atención presencial en tiempo real (Miércoles 09:00-12:30 y 2º Viernes/mes 16:00-19:00)
+  const liveBadge = document.getElementById('contactLiveStatus');
+  if (liveBadge) {
+    try {
+      const now = new Date();
+      const parts = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Europe/Madrid',
+        weekday: 'short',
+        day: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false
+      }).formatToParts(now);
+
+      const getPart = (type) => (parts.find(p => p.type === type) || {}).value;
+      const weekday = getPart('weekday');
+      const dayOfMonth = parseInt(getPart('day'), 10);
+      const minsNow = parseInt(getPart('hour'), 10) * 60 + parseInt(getPart('minute'), 10);
+
+      const isWedOpen = weekday === 'Wed' && minsNow >= 540 && minsNow < 750; // 09:00-12:30
+      const isSecondFri = weekday === 'Fri' && dayOfMonth >= 8 && dayOfMonth <= 14;
+      const isFriOpen = isSecondFri && minsNow >= 960 && minsNow < 1140; // 16:00-19:00
+
+      const textSpan = liveBadge.querySelector('span:last-child');
+      if (isWedOpen || isFriOpen) {
+        liveBadge.classList.add('is-open');
+        if (textSpan) {
+          textSpan.textContent = isCa
+            ? (isWedOpen ? 'Atenció presencial activa ara · Fins a les 12:30 h' : 'Atenció presencial activa ara · Fins a les 19:00 h')
+            : (isWedOpen ? 'Atención presencial activa ahora · Hasta las 12:30 h' : 'Atención presencial activa ahora · Hasta las 19:00 h');
+        }
+      } else if (weekday === 'Thu' || (weekday === 'Wed' && minsNow >= 750)) {
+        // Comprobar si este viernes es el 2º viernes del mes
+        const daysToFri = weekday === 'Thu' ? 1 : 2;
+        const friDate = new Date(now.getTime() + daysToFri * 86400000);
+        const friDay = friDate.getDate();
+        if (friDay >= 8 && friDay <= 14 && textSpan) {
+          textSpan.textContent = isCa
+            ? 'Pròxima atenció: 2n Divendres de mes · 16:00–19:00 h'
+            : 'Próxima atención: 2.º Viernes de mes · 16:00–19:00 h';
+        }
+      }
+    } catch (e) {
+      // Mantiene el texto estático por defecto
+    }
+  }
+
+  // 2. Botones de copia rápida (teléfono, email, dirección) con toast
+  const toast = document.getElementById('toastNotification');
+  const toastMsg = document.getElementById('toastMessage');
+  let copyToastTimer = null;
+
+  const showCopyToast = (msg) => {
+    if (!toast || !toastMsg) return;
+    toastMsg.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(copyToastTimer);
+    copyToastTimer = setTimeout(() => toast.classList.remove('show'), 3000);
+  };
+
+  document.querySelectorAll('.contact-copy-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const text = btn.getAttribute('data-copy-text');
+      const label = btn.getAttribute('data-copy-label') || (isCa ? 'Copiat al porta-retalls' : 'Copiado al portapapeles');
+      if (!text) return;
+
+      const onCopied = () => showCopyToast(label);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(onCopied).catch(() => {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); } catch (err) {}
+          document.body.removeChild(ta);
+          onCopied();
+        });
+      }
+    });
+  });
+
+  // 3. Píldoras rápidas de motivo sincronizadas con el select y placeholder del mensaje
+  const motiveSelect = document.getElementById('motivo');
+  const messageTextarea = document.getElementById('mensaje');
+  const pills = Array.from(document.querySelectorAll('.contact-motive-pill'));
+
+  const placeholdersEs = {
+    'Solicitar Ayuda o Alimentos': 'Indícanos brevemente tu situación familiar y si prefieres que te contactemos por teléfono o WhatsApp...',
+    'Quiero ser Voluntario': 'Cuéntanos tu disponibilidad (miércoles por la mañana, 2.º viernes por la tarde o actividades puntuales) y en qué área te gustaría ayudar...',
+    'Donar Alimentos o Material': 'Indícanos qué tipo de alimentos, ropa o material deseas donar y cuándo te vendría bien acercarlo a nuestra sede...',
+    'Colaboración Institucional o Vecinal': 'Explícanos el nombre de tu entidad, empresa o centro y qué tipo de colaboración o campaña te gustaría proponer...',
+    'Consulta General': 'Explícanos cómo podemos ayudarte o de qué forma te gustaría colaborar...'
+  };
+
+  const placeholdersCa = {
+    'Solicitar Ayuda o Alimentos': 'Indica\'ns breument la teva situació familiar i si prefereixes que et contactem per telèfon o WhatsApp...',
+    'Quiero ser Voluntario': 'Explica\'ns la teva disponibilitat (dimecres al matí, 2n divendres a la tarda o activitats puntuals) i en quina àrea t\'agradaria ajudar...',
+    'Donar Alimentos o Material': 'Indica\'ns quin tipus d\'aliments, roba o material vols donar i quan et vindria bé portar-ho a la nostra seu...',
+    'Colaboración Institucional o Vecinal': 'Explica\'ns el nom de la teva entitat, empresa o centre i quin tipus de col·laboració o campanya t\'agradaria proposar...',
+    'Consulta General': 'Explica\'ns com et podem ajudar o de quina manera t\'agradaria col·laborar...'
+  };
+
+  const syncPills = (val) => {
+    pills.forEach((p) => {
+      const isActive = p.getAttribute('data-motive') === val;
+      p.classList.toggle('active', isActive);
+      p.setAttribute('aria-pressed', String(isActive));
+    });
+    if (messageTextarea && val) {
+      const map = isCa ? placeholdersCa : placeholdersEs;
+      if (map[val]) messageTextarea.placeholder = map[val];
+    }
+  };
+
+  if (motiveSelect && pills.length) {
+    pills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        const val = pill.getAttribute('data-motive');
+        if (!val) return;
+        motiveSelect.value = val;
+        syncPills(val);
+        const nameInput = document.getElementById('nombre');
+        if (nameInput && !nameInput.value.trim()) {
+          nameInput.focus();
+        } else if (messageTextarea) {
+          messageTextarea.focus();
+        }
+      });
+    });
+
+    motiveSelect.addEventListener('change', () => {
+      syncPills(motiveSelect.value);
+    });
+
+    const mainForm = document.getElementById('mainContactForm');
+    if (mainForm) {
+      mainForm.addEventListener('reset', () => {
+        pills.forEach((p) => {
+          p.classList.remove('active');
+          p.setAttribute('aria-pressed', 'false');
+        });
+      });
+    }
+  }
 }
 
 /* ==========================================================================

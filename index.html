@@ -38,7 +38,7 @@
 
   <!-- Favicon y Estilos Propios -->
   <link rel="icon" type="image/png" href="logo.png">
-  <link rel="stylesheet" href="/styles.min.css?v=1.14">
+  <link rel="stylesheet" href="/styles.min.css?v=1.15">
 
   <!-- Google Fonts Inter & Playfair Display -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1261,98 +1261,215 @@
     </section>
 
     <!-- SECCIÓN 6: CONTACTO Y UBICACIÓN -->
-    <section id="contacto" class="section" aria-labelledby="contacto-title">
+    <section id="contacto" class="section contact-section-bg" aria-labelledby="contacto-title">
       <div class="container">
         <div class="section-header">
           <span class="badge">Ponte en Contacto</span>
           <h2 id="contacto-title">¿Quieres colaborar o necesitas información?</h2>
-          <p>Estamos ubicados en el barrio de la Sagrada Família. Puedes visitarnos en nuestros horarios de atención o escribirnos a través del formulario.</p>
+          <p>Elige el canal que te resulte más cómodo. Estamos en el barrio de la Sagrada Família para atender a familias, voluntarios y entidades colaboradoras.</p>
         </div>
 
-        <div class="contact-grid">
-          <!-- Panel de Información -->
-          <div class="contact-info-panel">
-            <h3>Sede de la Asociación</h3>
-            <p>Atención cercana y personalizada tanto para personas y familias que requieran ayuda como para voluntarios y entidades colaboradoras.</p>
-
-            <div class="contact-details">
-              <div class="contact-detail-item">
-                <div class="contact-detail-icon" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                    <circle cx="12" cy="10" r="3"></circle>
+        <!-- Fila 1: 4 Tarjetas de Acceso Directo por Canal -->
+        <div class="contact-channels-grid" aria-label="Canales directos de contacto">
+          <!-- Canal 1: WhatsApp -->
+          <article class="channel-card is-whatsapp">
+            <div>
+              <div class="channel-card-top">
+                <div class="channel-icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
                   </svg>
                 </div>
-                <div>
-                  <div class="contact-detail-label">Dirección</div>
-                  <div class="contact-detail-value">
-                    <a href="https://www.google.com/maps/search/?api=1&query=Passatge+Matilde+de+Gaiol%C3%A0+8-12%2C+Eixample%2C+08013+Barcelona" target="_blank" rel="noopener noreferrer" style="color:inherit; text-decoration:underline;" title="Abrir ubicación en Google Maps">Passatge Matilde de Gaiolà 8-12, Eixample, 08013 Barcelona</a>
-                  </div>
-                </div>
+                <span class="channel-pill">Respuesta rápida</span>
               </div>
+              <div class="channel-card-body" style="margin-top:14px;">
+                <h3>WhatsApp Directo</h3>
+                <div class="channel-highlight">635 09 53 01</div>
+                <p class="channel-desc">Escríbenos para dudas rápidas, información sobre primera acogida o entrega de donaciones.</p>
+              </div>
+            </div>
+            <div class="channel-actions">
+              <a href="https://wa.me/34635095301" target="_blank" rel="noopener noreferrer" class="channel-cta">
+                <span>Abrir WhatsApp</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+              </a>
+            </div>
+          </article>
 
-              <div class="contact-detail-item">
-                <div class="contact-detail-icon" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <!-- Canal 2: Teléfono -->
+          <article class="channel-card is-phone">
+            <div>
+              <div class="channel-card-top">
+                <div class="channel-icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                  </svg>
+                </div>
+                <span class="channel-pill">Trato cercano</span>
+              </div>
+              <div class="channel-card-body" style="margin-top:14px;">
+                <h3>Atención Telefónica</h3>
+                <div class="channel-highlight">635 09 53 01</div>
+                <p class="channel-desc">Llámanos para atención personalizada, derivaciones de servicios sociales o urgencias.</p>
+              </div>
+            </div>
+            <div class="channel-actions">
+              <a href="tel:+34635095301" class="channel-cta">
+                <span>Llamar ahora</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+              </a>
+              <button type="button" class="contact-copy-btn" data-copy-text="635 09 53 01" data-copy-label="Teléfono copiado al portapapeles" aria-label="Copiar teléfono">
+                Copiar
+              </button>
+            </div>
+          </article>
+
+          <!-- Canal 3: Correo Electrónico -->
+          <article class="channel-card is-email">
+            <div>
+              <div class="channel-card-top">
+                <div class="channel-icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
                     <polyline points="22,6 12,13 2,6"></polyline>
                   </svg>
                 </div>
-                <div>
-                  <div class="contact-detail-label">Correo Electrónico</div>
-                  <div class="contact-detail-value">
-                    <a href="mailto:info@enlacemosnuestrasmanos.org">info@enlacemosnuestrasmanos.org</a>
-                  </div>
-                </div>
+                <span class="channel-pill">Entidades y consultas</span>
               </div>
-              <div class="contact-detail-item">
-                <div class="contact-detail-icon" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
-                  </svg>
-                </div>
-                <div>
-                  <div class="contact-detail-label">Teléfono y WhatsApp de Atención</div>
-                  <div class="contact-detail-value">
-                    <a href="tel:+34635095301">635 09 53 01</a>
-                    <span style="display:inline-block; margin-left:10px;">
-                      <a href="https://wa.me/34635095301" target="_blank" rel="noopener noreferrer" style="color:#10B981; font-weight:600; text-decoration:underline;">Abrir WhatsApp</a>
-                    </span>
-                  </div>
-                </div>
+              <div class="channel-card-body" style="margin-top:14px;">
+                <h3>Correo Electrónico</h3>
+                <div class="channel-highlight" style="font-size:0.86rem;">info@enlacemosnuestrasmanos.org</div>
+                <p class="channel-desc">Ideal para propuestas de voluntariado, colaboraciones con empresas, colegios o envío de documentación.</p>
               </div>
+            </div>
+            <div class="channel-actions">
+              <a href="mailto:info@enlacemosnuestrasmanos.org" class="channel-cta">
+                <span>Enviar email</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+              </a>
+              <button type="button" class="contact-copy-btn" data-copy-text="info@enlacemosnuestrasmanos.org" data-copy-label="Correo electrónico copiado" aria-label="Copiar correo electrónico">
+                Copiar
+              </button>
+            </div>
+          </article>
 
-              <div class="contact-detail-item">
-                <div class="contact-detail-icon" aria-hidden="true" style="color:#E1306C;">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          <!-- Canal 4: Sede e Instagram -->
+          <article class="channel-card is-visit">
+            <div>
+              <div class="channel-card-top">
+                <div class="channel-icon" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
                   </svg>
                 </div>
-                <div>
-                  <div class="contact-detail-label">Instagram Oficial</div>
-                  <div class="contact-detail-value">
-                    <a href="https://www.instagram.com/enlacemosnuestrasmanos/" target="_blank" rel="noopener noreferrer" style="color:inherit; text-decoration:underline;" title="Abrir perfil de Instagram">@enlacemosnuestrasmanos</a>
-                  </div>
+                <span class="channel-pill">Sagrada Família</span>
+              </div>
+              <div class="channel-card-body" style="margin-top:14px;">
+                <h3>Visítanos y Síguenos</h3>
+                <div class="channel-highlight" style="font-size:0.92rem;">Passatge Matilde de Gaiolà, 8–12</div>
+                <p class="channel-desc">Eixample, 08013 Barcelona. También compartimos campañas y jornadas solidarias en Instagram.</p>
+              </div>
+            </div>
+            <div class="channel-actions">
+              <a href="https://www.google.com/maps/search/?api=1&query=Passatge+Matilde+de+Gaiol%C3%A0+8-12%2C+Eixample%2C+08013+Barcelona" target="_blank" rel="noopener noreferrer" class="channel-cta">
+                <span>Cómo llegar</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+              </a>
+              <a href="https://www.instagram.com/enlacemosnuestrasmanos/" target="_blank" rel="noopener noreferrer" class="channel-social-mini" title="Abrir Instagram oficial @enlacemosnuestrasmanos">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+                <span>Instagram</span>
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Fila 2: Mapa + Transporte + Horarios | Formulario Inteligente -->
+        <div class="contact-grid">
+          <!-- Panel Izquierdo: Mapa, Horarios en Vivo y Transporte -->
+          <div class="contact-info-panel">
+            <div class="contact-panel-top">
+              <div id="contactLiveStatus" class="contact-live-badge" aria-live="polite">
+                <span class="contact-live-dot" aria-hidden="true"></span>
+                <span>Próxima atención: Miércoles · 09:00–12:30 h</span>
+              </div>
+              <h3>Cómo Llegar a Nuestra Sede</h3>
+              <p>Atención cercana, digna y personalizada para familias que necesiten apoyo, así como para personas voluntarias y entidades del barrio.</p>
+            </div>
+
+            <!-- Mapa interactivo embebido (carga diferida) -->
+            <div class="contact-map-card">
+              <iframe
+                class="contact-map-frame"
+                title="Mapa de ubicación de la Asociación Enlacemos Nuestras Manos en Passatge Matilde de Gaiolà 8-12, Barcelona"
+                src="https://www.google.com/maps?q=Passatge+Matilde+de+Gaiol%C3%A0+8-12,+08013+Barcelona&output=embed"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                allowfullscreen>
+              </iframe>
+              <div class="contact-map-bar">
+                <span class="contact-map-addr">Passatge Matilde de Gaiolà 8–12 · 08013 Barcelona</span>
+                <div class="contact-map-actions">
+                  <button type="button" class="contact-map-btn is-ghost contact-copy-btn" style="margin-left:0;" data-copy-text="Passatge Matilde de Gaiolà 8-12, 08013 Barcelona" data-copy-label="Dirección copiada al portapapeles">
+                    Copiar dirección
+                  </button>
+                  <a href="https://www.google.com/maps/search/?api=1&query=Passatge+Matilde+de+Gaiol%C3%A0+8-12%2C+Eixample%2C+08013+Barcelona" target="_blank" rel="noopener noreferrer" class="contact-map-btn">
+                    Abrir en Maps
+                  </a>
                 </div>
               </div>
             </div>
 
-            <div class="contact-schedule-box">
-              <strong style="color:#ffffff; display:block; margin-bottom:6px;">Horario de Atención Presencial:</strong>
-              • <strong>Miércoles:</strong> 09:00 h a 12:30 h (todas las semanas).<br>
-              • <strong>Viernes:</strong> 16:00 h a 19:00 h (segundo viernes de cada mes).<br>
-              <span style="font-size:0.8rem; color:#94A3B8; display:block; margin-top:8px;">
-                Metro cercano: L2 / L5 Sagrada Família • L4 / L5 Verdaguer
-              </span>
+            <!-- Horarios de Atención Presencial -->
+            <div class="contact-schedule-grid">
+              <div class="contact-schedule-item">
+                <span class="contact-schedule-day">Miércoles · Semanal</span>
+                <span class="contact-schedule-hours">09:00 h – 12:30 h</span>
+                <span class="contact-schedule-note">Reparto de alimentos, ropero solidario y primera acogida.</span>
+              </div>
+              <div class="contact-schedule-item">
+                <span class="contact-schedule-day">2.º Viernes de cada mes</span>
+                <span class="contact-schedule-hours">16:00 h – 19:00 h</span>
+                <span class="contact-schedule-note">Jornada de tarde de distribución de alimentos y apoyo familiar.</span>
+              </div>
+            </div>
+
+            <!-- Transporte Público TMB -->
+            <div class="contact-transit-box">
+              <span class="contact-transit-title">Cómo llegar en transporte público</span>
+              <div class="transit-row">
+                <span class="metro-badge metro-l2">L2</span>
+                <span class="metro-badge metro-l5">L5</span>
+                <span><strong>Sagrada Família</strong> (a 3 min a pie)</span>
+              </div>
+              <div class="transit-row">
+                <span class="metro-badge metro-l4">L4</span>
+                <span class="metro-badge metro-l5">L5</span>
+                <span><strong>Verdaguer</strong> (a 6 min a pie)</span>
+              </div>
+              <div class="transit-row">
+                <span class="bus-badge">BUS</span>
+                <span>Líneas H10, D50, 19, 33, 34 y B24 (Eixample / Sagrada Família)</span>
+              </div>
+              <div class="contact-church-note">
+                Sede vinculada a la <strong>Iglesia Evangélica Ebenezer</strong> · Acceso a pie de calle.
+              </div>
             </div>
           </div>
 
-          <!-- Formulario de Contacto -->
+          <!-- Panel Derecho: Formulario de Contacto -->
           <div class="contact-form-card">
             <h3>Envíanos un Mensaje</h3>
-            <p>Rellena tus datos y responderemos a tu consulta a la mayor brevedad posible.</p>
+            <p>Selecciona un tema rápido o rellena el formulario. Te responderemos con la mayor brevedad posible.</p>
+
+            <!-- Píldoras de selección rápida sincronizadas con el select -->
+            <div class="contact-motive-pills" role="group" aria-label="Selección rápida de motivo">
+              <button type="button" class="contact-motive-pill" data-motive="Solicitar Ayuda o Alimentos">Necesito ayuda</button>
+              <button type="button" class="contact-motive-pill" data-motive="Quiero ser Voluntario">Voluntariado</button>
+              <button type="button" class="contact-motive-pill" data-motive="Donar Alimentos o Material">Donar alimentos / ropa</button>
+              <button type="button" class="contact-motive-pill" data-motive="Colaboración Institucional o Vecinal">Entidad / Empresa</button>
+              <button type="button" class="contact-motive-pill" data-motive="Consulta General">Otra consulta</button>
+            </div>
 
             <form id="mainContactForm" action="https://api.web3forms.com/submit" method="POST" novalidate aria-label="Formulario de contacto y consulta">
               <!-- Web3Forms Configuración de Envío a info@enlacemosnuestrasmanos.org -->
@@ -1365,12 +1482,17 @@
               <div class="form-grid">
                 <div class="form-group">
                   <label for="nombre" class="form-label">Nombre Completo <span class="required" aria-hidden="true">*</span></label>
-                  <input type="text" id="nombre" name="name" class="form-input" placeholder="Tu nombre" required>
+                  <input type="text" id="nombre" name="name" class="form-input" placeholder="Tu nombre y apellidos" autocomplete="name" required>
                 </div>
 
                 <div class="form-group">
+                  <label for="telefono" class="form-label">Teléfono / WhatsApp <span class="form-label-opt">(opcional)</span></label>
+                  <input type="tel" id="telefono" name="phone" class="form-input" placeholder="Ej: 600 000 000" autocomplete="tel">
+                </div>
+
+                <div class="form-group full-width">
                   <label for="email" class="form-label">Correo Electrónico <span class="required" aria-hidden="true">*</span></label>
-                  <input type="email" id="email" name="email" class="form-input" placeholder="tu@correo.com" required>
+                  <input type="email" id="email" name="email" class="form-input" placeholder="tu@correo.com" autocomplete="email" required>
                 </div>
 
                 <div class="form-group full-width">
@@ -1390,17 +1512,17 @@
                   <textarea id="mensaje" name="message" class="form-textarea" placeholder="Explícanos cómo podemos ayudarte o de qué forma te gustaría colaborar..." required></textarea>
                 </div>
 
-                <div class="form-group full-width" style="margin-top: 4px;">
-                  <label class="form-checkbox-label" style="display:flex; align-items:flex-start; gap:10px; font-size:0.88rem; color:var(--text-muted); cursor:pointer;">
+                <div class="form-group full-width" style="margin-top: 2px;">
+                  <label class="form-checkbox-label" style="display:flex; align-items:flex-start; gap:10px; font-size:0.86rem; color:var(--text-muted); cursor:pointer;">
                     <input type="checkbox" id="privacidad" name="privacidad" required style="margin-top:3px; accent-color:var(--primary); width:17px; height:17px; cursor:pointer;">
                     <span>He leído y acepto la <a href="politica-privacidad.html" target="_blank" rel="noopener noreferrer" style="color:var(--primary); font-weight:600; text-decoration:underline;">Política de Privacidad</a> y el tratamiento de mis datos para responder a mi consulta. <span class="required" aria-hidden="true">*</span></span>
                   </label>
                 </div>
 
-                <!-- Mensaje de error accesible inline (reemplazo de alert) -->
-                <div id="formErrorBox" class="form-error-box" role="alert" style="display:none; width:100%; margin-top:12px; padding:12px 16px; background:#FEF2F2; border:1px solid #FCA5A5; color:#991B1B; border-radius:var(--radius-sm); font-size:0.92rem; line-height:1.4;"></div>
+                <!-- Mensaje de error accesible inline -->
+                <div id="formErrorBox" class="form-error-box" role="alert" style="display:none; width:100%; margin-top:8px; padding:12px 16px; background:#FEF2F2; border:1px solid #FCA5A5; color:#991B1B; border-radius:var(--radius-sm); font-size:0.9rem; line-height:1.4;"></div>
 
-                <div class="form-group full-width" style="margin-top: 10px;">
+                <div class="form-group full-width" style="margin-top: 6px;">
                   <button type="submit" class="btn btn-primary" style="width: 100%;">
                     <span>Enviar Mensaje</span>
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1408,6 +1530,10 @@
                       <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
                     </svg>
                   </button>
+                  <div class="form-trust-note">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>
+                    <span>Trato confidencial · Respondemos habitualmente en 24–48 h laborables</span>
+                  </div>
                 </div>
               </div>
             </form>
@@ -1566,7 +1692,7 @@
     </svg>
   </button>
 
-  <script src="script.min.js?v=1.14"></script>
+  <script src="script.min.js?v=1.15"></script>
 
   <!-- ==========================================================================
        MODAL LEGAL ACCESIBLE: AVISO LEGAL Y POLÍTICA DE PRIVACIDAD (RGPD)
